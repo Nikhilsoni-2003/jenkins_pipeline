@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Indian Army Tribute</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    :root {
+      --green: #1b5e20;
+      --dark: #081410;
+      --accent: #ffc107;
+      --light: #f5f5f5;
+      --text: #fdfdfd;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+    }
+
+    body {
+      background: #020908;
+      color: var(--text);
+    }
+
+    /* ---------- Navbar ---------- */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(5, 20, 10, 0.97);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.7rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-size: 0.95rem;
+    }
+
+    .logo-emblem {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      background: radial-gradient(circle at 20% 0%, #ffeb3b, #f57f17);
+      box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.4);
+    }
+
+    .logo span.small {
+      font-size: 0.7rem;
+      color: #cfd8dc;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #cfd8dc;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.2s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), #ff9800);
+      border: none;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+      color: #000;
+      font-weight: 600;
+      box-shadow: 0 0 16px rgba(255, 193, 7, 0.6);
+    }
+
+    .burger {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .burger span {
+      width: 22px;
+      height: 2px;
+      background: var(--text);
+    }
+
+    /* ---------- Hero ---------- */
+    main {
+      margin-top: 70px;
+    }
+
+    .hero {
+      min-height: 75vh;
+      display: grid;
+      place-items: center;
+      padding: 2.5rem 1.25rem 3rem;
+      background: radial-gradient(circle at top, #1b5e20 0, #020908 52%);
+    }
+
+    .hero-inner {
+      max-width: 1100px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .tagline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 1rem;
+      color: #ffecb3;
+    }
+
+    .tagline span.icon {
+      font-size: 0.85rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 3vw + 1rem, 3.1rem);
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+
+    h1 span.highlight {
+      display: block;
+      background: linear-gradient(120deg, #ffeb3b, #ff9800, #ff5722);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      margin-top: 0.9rem;
+      max-width: 520px;
+      color: #eceff1;
+      font-size: 0.95rem;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 1.6rem;
+      align-items: center;
+    }
+
+    .btn {
+      padding: 0.6rem 1.4rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: transparent;
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .btn-primary {
+      border: none;
+      background: linear-gradient(135deg, #ffeb3b, #ff9800);
+      color: #000;
+      box-shadow: 0 0 20px rgba(255, 193, 7, 0.7);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .btn span.icon {
+      font-size: 1rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-top: 1.4rem;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #cfd8dc;
+    }
+
+    .hero-meta strong {
+      display: block;
+      font-size: 1.1rem;
+      color: #ffeb3b;
+    }
+
+    .hero-visual {
+      position: relative;
+      padding: 1.3rem;
+    }
+
+    .hero-card {
+      position: relative;
+      border-radius: 1.5rem;
+      padding: 1.3rem 1.4rem;
+      background: radial-gradient(circle at top left, #4caf50, #003300);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.8);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background-image: radial-gradient(
+          circle at 10% 20%,
+          rgba(255, 255, 255, 0.1),
+          transparent 60%
+        ),
+        radial-gradient(
+          circle at 90% 80%,
+          rgba(255, 235, 59, 0.25),
+          transparent 55%
+        );
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .hero-card-top {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero-card-title {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #c8e6c9;
+    }
+
+    .badge-flag {
+      display: inline-flex;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      overflow: hidden;
+      font-size: 0.7rem;
+    }
+
+    .flag-stripe {
+      width: 12px;
+      height: 100%;
+    }
+
+    .flag-orange {
+      background: #ff9933;
+    }
+    .flag-white {
+      background: #ffffff;
+    }
+    .flag-green {
+      background: #138808;
+    }
+
+    .badge-flag span {
+      padding: 0.12rem 0.4rem;
+      background: rgba(0, 0, 0, 0.4);
+    }
+
+    .hero-card-body {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      font-size: 0.85rem;
+    }
+
+    .hero-card-body p {
+      color: #e8f5e9;
+    }
+
+    .ribbon {
+      position: absolute;
+      right: -40px;
+      top: 16px;
+      transform: rotate(40deg);
+      background: linear-gradient(135deg, #ffeb3b, #ff9800);
+      color: #000;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 0.15rem 1.6rem;
+      box-shadow: 0 0 14px rgba(0, 0, 0, 0.4);
+    }
+
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 0.6rem;
+    }
+
+    .stat-chip {
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      font-size: 0.8rem;
+      color: #e8f5e9;
+      background: rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-card-footer {
+      position: relative;
+      margin-top: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: #c8e6c9;
+    }
+
+    .timeline-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ffeb3b;
+      box-shadow: 0 0 8px rgba(255, 235, 59, 0.9);
+      margin-right: 0.3rem;
+    }
+
+    .hero-orbit {
+      position: absolute;
+      inset: 0.6rem;
+      border-radius: 1.5rem;
+      border: 1px dashed rgba(255, 255, 255, 0.3);
+      opacity: 0.3;
+      pointer-events: none;
+    }
+
+    .hero-orbit-dot {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #ffeb3b;
+      box-shadow: 0 0 12px rgba(255, 235, 59, 0.9);
+      top: 16%;
+      left: 10%;
+      animation: orbit 12s linear infinite;
+      transform-origin: 160px 120px;
+    }
+
+    @keyframes orbit {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* ---------- Sections ---------- */
+    section {
+      padding: 3rem 1.25rem;
+    }
+
+    .section-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-size: 0.95rem;
+      color: #cfd8dc;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-heading {
+      font-size: 1.5rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .section-heading span {
+      color: var(--accent);
+    }
+
+    .section-desc {
+      max-width: 620px;
+      color: #cfd8dc;
+      font-size: 0.92rem;
+      margin-bottom: 1.8rem;
+    }
+
+    /* About */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 2rem;
+    }
+
+    .pill-list {
+      list-style: none;
+      display: grid;
+      gap: 0.6rem;
+    }
+
+    .pill-list li {
+      padding: 0.6rem 0.8rem;
+      border-radius: 0.75rem;
+      background: rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.88rem;
+      color: #eceff1;
+    }
+
+    .pill-list li strong {
+      color: #ffeb3b;
+      font-size: 0.9rem;
+    }
+
+    .value-card {
+      border-radius: 1rem;
+      padding: 1rem;
+      background: radial-gradient(circle at top, #294034, #020908);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.87rem;
+      color: #cfd8dc;
+    }
+
+    .value-card h3 {
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+    }
+
+    .value-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.7rem;
+    }
+
+    .value-tags span {
+      font-size: 0.76rem;
+      padding: 0.22rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Branches */
+    .branch-grid {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    }
+
+    .branch-card {
+      border-radius: 1rem;
+      padding: 1rem;
+      background: linear-gradient(
+        145deg,
+        rgba(38, 166, 91, 0.3),
+        rgba(0, 0, 0, 0.85)
+      );
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .branch-card h3 {
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .branch-card p {
+      font-size: 0.86rem;
+      color: #e0f2f1;
+      margin-bottom: 0.6rem;
+    }
+
+    .branch-meta {
+      font-size: 0.8rem;
+      color: #c8e6c9;
+    }
+
+    .branch-pill {
+      display: inline-flex;
+      font-size: 0.75rem;
+      padding: 0.16rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      margin-top: 0.4rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .branch-glow {
+      position: absolute;
+      inset: -40%;
+      opacity: 0.3;
+      background: radial-gradient(
+        circle at top right,
+        rgba(255, 235, 59, 0.6),
+        transparent 60%
+      );
+      pointer-events: none;
+    }
+
+    /* Journey / Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 1.3rem;
+      border-left: 1px dashed rgba(255, 255, 255, 0.3);
+      display: grid;
+      gap: 1rem;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 0.4rem;
+    }
+
+    .timeline-dot-main {
+      position: absolute;
+      left: -1.05rem;
+      top: 0.2rem;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #ffeb3b;
+      box-shadow: 0 0 8px rgba(255, 235, 59, 0.9);
+    }
+
+    .timeline-item h3 {
+      font-size: 0.95rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .timeline-item small {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #cfd8dc;
+    }
+
+    .timeline-item p {
+      font-size: 0.88rem;
+      color: #eceff1;
+      margin-top: 0.25rem;
+    }
+
+    /* Call to Action */
+    .cta-box {
+      border-radius: 1.1rem;
+      padding: 1.3rem 1.2rem;
+      background: radial-gradient(circle at top, #2e7d32, #020908);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 1.4rem;
+      align-items: center;
+    }
+
+    .cta-box h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .cta-box p {
+      font-size: 0.9rem;
+      color: #e8f5e9;
+      margin-bottom: 0.7rem;
+    }
+
+    .cta-steps {
+      list-style: none;
+      font-size: 0.86rem;
+      color: #e0f7fa;
+      display: grid;
+      gap: 0.4rem;
+    }
+
+    .cta-steps li span.step {
+      font-weight: 700;
+      color: #ffeb3b;
+      margin-right: 0.25rem;
+    }
+
+    .cta-form {
+      display: grid;
+      gap: 0.6rem;
+      font-size: 0.85rem;
+    }
+
+    .cta-form label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #cfd8dc;
+    }
+
+    .cta-form input,
+    .cta-form select {
+      padding: 0.45rem 0.6rem;
+      border-radius: 0.55rem;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(0, 0, 0, 0.4);
+      color: var(--text);
+      outline: none;
+      font-size: 0.85rem;
+    }
+
+    .cta-form input:focus,
+    .cta-form select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(255, 193, 7, 0.5);
+    }
+
+    .notice {
+      margin-top: 0.4rem;
+      font-size: 0.72rem;
+      color: #ffecb3;
+    }
+
+    /* Footer */
+    footer {
+      padding: 1.2rem 1.25rem 1.8rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      background: #020908;
+      text-align: center;
+      font-size: 0.78rem;
+      color: #b0bec5;
+    }
+
+    footer span.flag-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin: 0 3px;
+      background: #ff9933;
+      box-shadow: 0 0 6px rgba(255, 153, 51, 0.7);
+    }
+
+    footer span.flag-dot:nth-child(2) {
+      background: #ffffff;
+      box-shadow: none;
+    }
+
+    footer span.flag-dot:nth-child(3) {
+      background: #138808;
+      box-shadow: 0 0 6px rgba(19, 136, 8, 0.7);
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 840px) {
+      .hero-inner,
+      .grid-2,
+      .cta-box {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 2rem;
+      }
+
+      .hero-visual {
+        order: -1;
+      }
+
+      .hero-card {
+        max-width: 360px;
+        margin: 0 auto;
+      }
+
+      .nav {
+        padding-inline: 1rem;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        background: rgba(5, 20, 10, 0.98);
+        flex-direction: column;
+        width: 100%;
+        max-width: 240px;
+        padding: 0.9rem 1.25rem 1.1rem;
+        transform-origin: top;
+        transform: scaleY(0);
+        opacity: 0;
+        pointer-events: none;
+        transition: transform 0.18s ease, opacity 0.18s ease;
+      }
+
+      .nav-links.open {
+        transform: scaleY(1);
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .burger {
+        display: flex;
+      }
+
+      .nav-cta {
+        display: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 1.9rem;
+      }
+
+      .hero {
+        padding-top: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header>
+    <nav class="nav">
+      <div class="logo">
+        <div class="logo-emblem">⚔️</div>
+        <div>
+          <span class="small">Indian Army</span>
+          <span>Service Before Self</span>
+        </div>
+      </div>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#branches">Arms & Services</a></li>
+        <li><a href="#journey">Journey</a></li>
+        <li><a href="#join">Join</a></li>
+      </ul>
+
+      <button class="nav-cta" onclick="scrollToJoin()">Explore Careers</button>
+
+      <div class="burger" id="burger">
+        <span></span><span></span><span></span>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="hero-inner">
+        <div>
+          <div class="tagline">
+            <span class="icon">🇮🇳</span>
+            Guardians of the Nation
+          </div>
+
+          <h1>
+            Honor. Courage.
+            <span class="highlight">Indian Army.</span>
+          </h1>
+
+          <p>
+            A tribute page dedicated to the brave men and women of the Indian
+            Army — standing vigilant across mountains, deserts and borders,
+            so that a billion dreams can breathe in peace.
+          </p>
+
+          <div class="hero-cta">
+            <button class="btn btn-primary" onclick="scrollToJoin()">
+              <span class="icon">🎖️</span> See How to Join
+            </button>
+            <button class="btn" onclick="scrollToAbout()">
+              Learn More <span class="icon">↓</span>
+            </button>
+          </div>
+
+          <div class="hero-meta">
+            <div>
+              <strong>1.3M+</strong>
+              Personnel
+            </div>
+            <div>
+              <strong>World’s</strong>
+              Largest Volunteer Army
+            </div>
+            <div>
+              <strong>24×7</strong>
+              Duty to the Nation
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-card">
+            <div class="hero-card-top">
+              <div>
+                <div class="hero-card-title">Line of Duty Status</div>
+                <small>High Altitude • Siachen Sec.</small>
+              </div>
+
+              <div class="badge-flag" aria-label="Indian Flag">
+                <div class="flag-stripe flag-orange"></div>
+                <div class="flag-stripe flag-white"></div>
+                <div class="flag-stripe flag-green"></div>
+                <span>INDIAN ARMY</span>
+              </div>
+            </div>
+
+            <span class="ribbon">On Guard</span>
+
+            <div class="hero-card-body">
+              <p>
+                “The soldier is the army. No army is better than its soldiers.”
+              </p>
+
+              <div class="stats-row">
+                <div class="stat-chip">⛰️ High Altitude Ops</div>
+                <div class="stat-chip">🛡️ Counter-Terrorism</div>
+                <div class="stat-chip">🤝 Humanitarian Aid</div>
+              </div>
+
+              <div class="hero-card-footer">
+                <div style="display: flex; align-items: center; gap: 0.3rem">
+                  <span class="timeline-dot"></span>
+                  <span>Operational • All Weather • All Terrain</span>
+                </div>
+                <span>“Service Before Self”</span>
+              </div>
+            </div>
+
+            <div class="hero-orbit">
+              <span class="hero-orbit-dot"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="section-inner">
+        <p class="section-title">About</p>
+        <h2 class="section-heading">
+          The <span>Indian Army</span> at a Glance
+        </h2>
+        <p class="section-desc">
+          The Indian Army is the land-based branch of the Armed Forces,
+          responsible for safeguarding the nation’s territorial integrity and
+          supporting civil authorities in times of crisis — from disaster
+          relief and rescue operations to maintaining peace and security.
+        </p>
+
+        <div class="grid-2">
+          <ul class="pill-list">
+            <li>
+              <strong>Defence of Borders</strong><br />
+              Guarding frontiers across glaciers, plains, deserts and forests,
+              often in extreme weather and challenging terrain.
+            </li>
+            <li>
+              <strong>Peacekeeping & Aid</strong><br />
+              Participating in UN peacekeeping missions and providing aid during
+              floods, earthquakes, pandemics and other emergencies.
+            </li>
+            <li>
+              <strong>Technology & Modernisation</strong><br />
+              Embracing advanced weapon systems, communication networks,
+              drones, and cyber capabilities to stay future-ready.
+            </li>
+          </ul>
+
+          <div class="value-card">
+            <h3>Core Values & Ethos</h3>
+            <p>
+              The Indian Army stands on unshakable values of <b>discipline</b>,
+              <b>loyalty</b>, <b>integrity</b> and <b>courage</b>. Every soldier
+              takes an oath to uphold the sovereignty and unity of India, even
+              at the cost of their life.
+            </p>
+            <div class="value-tags">
+              <span>Nation First</span>
+              <span>Service Before Self</span>
+              <span>Honor & Sacrifice</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BRANCHES -->
+    <section id="branches">
+      <div class="section-inner">
+        <p class="section-title">Arms & Services</p>
+        <h2 class="section-heading">
+          Diverse <span>Roles</span> • One Mission
+        </h2>
+        <p class="section-desc">
+          The Indian Army is made up of various arms (fighting elements) and
+          services (support elements). Together, they form a powerful, well
+          coordinated force.
+        </p>
+
+        <div class="branch-grid">
+          <article class="branch-card">
+            <div class="branch-glow"></div>
+            <h3>Infantry</h3>
+            <p>
+              Ground troops trained for close combat, high-risk missions,
+              and operations in every type of terrain — from mountains to
+              jungles.
+            </p>
+            <div class="branch-meta">
+              Key Traits: Physical fitness, resilience, team spirit.
+            </div>
+            <div class="branch-pill">Frontline Warriors</div>
+          </article>
+
+          <article class="branch-card">
+            <div class="branch-glow"></div>
+            <h3>Armoured Corps</h3>
+            <p>
+              Operates tanks and armoured vehicles for rapid, powerful strikes
+              and breakthrough operations on the battlefield.
+            </p>
+            <div class="branch-meta">
+              Key Traits: Quick decision making, technical skills.
+            </div>
+            <div class="branch-pill">Tanks & Armour</div>
+          </article>
+
+          <article class="branch-card">
+            <div class="branch-glow"></div>
+            <h3>Artillery</h3>
+            <p>
+              Delivers long-range firepower using guns, rockets and missiles,
+              supporting infantry and armoured formations.
+            </p>
+            <div class="branch-meta">
+              Key Traits: Precision, calculation, coordination.
+            </div>
+            <div class="branch-pill">Firepower</div>
+          </article>
+
+          <article class="branch-card">
+            <div class="branch-glow"></div>
+            <h3>Engineers, Signals & More</h3>
+            <p>
+              Build bridges, clear obstacles, manage communication networks,
+              logistics, medical care and technical support.
+            </p>
+            <div class="branch-meta">
+              Key Traits: Problem solving, technology, planning.
+            </div>
+            <div class="branch-pill">Support Backbone</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- JOURNEY -->
+    <section id="journey">
+      <div class="section-inner">
+        <p class="section-title">Journey of a Soldier</p>
+        <h2 class="section-heading">
+          From <span>Cadet</span> to Leader
+        </h2>
+        <p class="section-desc">
+          Whether you join as an officer or soldier, the Army transforms you
+          into a disciplined, confident and capable leader with world-class
+          training and lifelong values.
+        </p>
+
+        <div class="grid-2">
+          <div class="timeline">
+            <div class="timeline-item">
+              <span class="timeline-dot-main"></span>
+              <h3>Selection & Training</h3>
+              <small>Academies & Regimental Centres</small>
+              <p>
+                After clearing the selection process, candidates undergo
+                rigorous physical, mental and leadership training to prepare
+                for real operations.
+              </p>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-dot-main"></span>
+              <h3>Field Postings</h3>
+              <small>Operational Units</small>
+              <p>
+                Deployed across the country in varied terrain and climates,
+                soldiers serve in operational units, exercises and missions.
+              </p>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-dot-main"></span>
+              <h3>Growth & Specialisation</h3>
+              <small>Courses & Promotions</small>
+              <p>
+                Opportunities to specialise in technical fields, leadership
+                roles, instructional duties and higher command.
+              </p>
+            </div>
+          </div>
+
+          <div class="value-card">
+            <h3>Life in Uniform</h3>
+            <p>
+              Life in the Indian Army is challenging yet deeply fulfilling —
+              surrounded by comrades who become family, guided by traditions and
+              driven by a common purpose: protecting India.
+            </p>
+            <p style="margin-top: 0.5rem">
+              From adventure activities and professional courses to respect in
+              society and a chance to serve the nation, it is a way of life
+              like no other.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- JOIN -->
+    <section id="join">
+      <div class="section-inner">
+        <p class="section-title">Join the Indian Army</p>
+        <h2 class="section-heading">
+          Turn <span>Patriotism</span> into Profession
+        </h2>
+        <p class="section-desc">
+          There are multiple entry routes into the Indian Army — after 10+2,
+          graduation or post-graduation, through examinations like NDA,
+          CDS, technical entries and more. (For official details, always refer
+          to the Government & Indian Army recruitment websites.)
+        </p>
+
+        <div class="cta-box">
+          <div>
+            <h3>Plan Your Path</h3>
+            <p>
+              Use this small guide to understand where you currently stand and
+              what kind of entry might be suitable for you.
+            </p>
+            <ul class="cta-steps">
+              <li>
+                <span class="step">1.</span> Choose whether you want to be an
+                <b>Officer</b> or a <b>Jawan</b>.
+              </li>
+              <li>
+                <span class="step">2.</span> Match your education level with
+                relevant entry schemes (NDA, TES, CDS, SSC, etc.).
+              </li>
+              <li>
+                <span class="step">3.</span> Start preparation for written
+                exams, SSB interviews and physical fitness.
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <form class="cta-form" id="careerForm">
+              <div>
+                <label for="name">Your Name</label>
+                <input
+                  id="name"
+                  name="name"
+                  type="text"
+                  placeholder="eg. Rahul Sharma"
+                />
+              </div>
+
+              <div>
+                <label for="edu">Education Level</label>
+                <select id="edu" name="edu">
+                  <option value="">Select</option>
+                  <option value="10+2">10+2 (School)</option>
+                  <option value="graduate">Graduate</option>
+                  <option value="postgraduate">Post-Graduate</option>
+                  <option value="diploma">Diploma / Technical</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="goal">Aim</label>
+                <select id="goal" name="goal">
+                  <option value="">Select</option>
+                  <option value="officer">Officer</option>
+                  <option value="jawan">Jawan / Other Ranks</option>
+                  <option value="unsure">Not sure yet</option>
+                </select>
+              </div>
+
+              <button type="button" class="btn btn-primary" onclick="suggestPath()">
+                Get Entry Suggestion
+              </button>
+
+              <p class="notice">
+                This is an educational tool only. For exact eligibility, age
+                limits and notifications, always check official recruitment
+                portals.
+              </p>
+
+              <p
+                id="result"
+                style="
+                  font-size: 0.82rem;
+                  margin-top: 0.4rem;
+                  color: #e3f2fd;
+                  min-height: 1.1rem;
+                "
+              ></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Made with respect for the soldiers of India —
+    <span class="flag-dot"></span><span class="flag-dot"></span
+    ><span class="flag-dot"></span>
+    <br />
+    This is an unofficial tribute page for learning & educational purposes only.
+  </footer>
+
+  <script>
+    // Mobile nav toggle
+    const burger = document.getElementById("burger");
+    const navLinks = document.getElementById("navLinks");
+
+    burger.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+    });
+
+    // Close nav on click (mobile)
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+      });
+    });
+
+    // Scroll helpers
+    function scrollToJoin() {
+      document.getElementById("join").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function scrollToAbout() {
+      document.getElementById("about").scrollIntoView({ behavior: "smooth" });
+    }
+
+    // Simple suggestion logic
+    function suggestPath() {
+      const edu = document.getElementById("edu").value;
+      const goal = document.getElementById("goal").value;
+      const result = document.getElementById("result");
+
+      if (!edu || !goal) {
+        result.textContent = "Please select both education level and aim.";
+        return;
+      }
+
+      let suggestion = "";
+
+      if (goal === "officer") {
+        if (edu === "10+2") {
+          suggestion =
+            "You can explore NDA (National Defence Academy) or 10+2 Technical Entry Scheme (TES) officer entries.";
+        } else if (edu === "graduate") {
+          suggestion =
+            "Look into CDS (Combined Defence Services), NCC Special Entry or technical entries for officers.";
+        } else if (edu === "postgraduate") {
+          suggestion =
+            "You may explore CDS, direct technical entries and specialized branches depending on your degree.";
+        } else {
+          suggestion =
+            "Check technical officer entries and university-linked schemes (like UES / similar) as per official notifications.";
+        }
+      } else if (goal === "jawan") {
+        if (edu === "10+2" || edu === "diploma") {
+          suggestion =
+            "You can explore Soldier (General Duty), Soldier Technical, and other trades as advertised by Army Recruiting Offices.";
+        } else {
+          suggestion =
+            "Check recruitment for Soldier Clerks, Technical trades or other categories that match your education.";
+        }
+      } else {
+        suggestion =
+          "Explore both officer (NDA / CDS) and soldier entries, then decide based on your strengths, interests and eligibility.";
+      }
+
+      result.textContent = suggestion;
+    }
+  </script>
+</body>
+</html>
